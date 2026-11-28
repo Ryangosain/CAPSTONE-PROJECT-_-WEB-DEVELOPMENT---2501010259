@@ -1,18 +1,19 @@
 # GymFit — Gym Management Web Application
 
-A full-stack MERN application for managing gym memberships, workout routines, and progress tracking, with role-based access for members, trainers, and admins.
+A full-stack **MERN (MongoDB, Express.js, React.js, Node.js)** application designed to simplify gym management. GymFit provides a platform for managing memberships, workout routines, and fitness progress with role-based access for Members, Trainers, and Admins.
 
-- **Live demo:** [https://YOUR-APP.vercel.app](https://YOUR-APP.vercel.app](https://frontend-six-iota-82.vercel.app/dashboard)
-- **API:** [https://gymfit-api-a4o3.onrender.com](https://gymfit-api-a4o3.onrender.com](https://gymfit-api-a4o3.onrender.com/)
+**Live Demo:** [GymFit Web App](https://frontend-six-iota-82.vercel.app/dashboard)  
+**Backend API:** [GymFit API](https://gymfit-api-a4o3.onrender.com/)
 
-> **Note:** The API runs on Render's free tier and sleeps after 15 minutes of inactivity. The first request after an idle period can take up to ~50 seconds.
+> **Note:** The backend API is hosted on Render's free tier and may go to sleep after 15 minutes of inactivity. The first request after inactivity may take up to approximately 50 seconds to respond.
 
 ---
 
 ## Table of Contents
+
 - [Features](#features)
 - [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
+- [Application Architecture](#application-architecture)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
 - [Environment Variables](#environment-variables)
@@ -25,41 +26,79 @@ A full-stack MERN application for managing gym memberships, workout routines, an
 ## Features
 
 ### Member
-- Register and log in securely
-- Browse and subscribe to membership plans
-- View the routine assigned by a trainer
-- Log workouts with weight lifted, body weight, and notes
-- View a personal progress report
+
+- Secure registration and login.
+- Browse available membership plans and subscribe.
+- View workout routines assigned by trainers.
+- Log workouts with weight lifted, body weight, and personal notes.
+- Track fitness progress through personalized reports.
 
 ### Trainer
-- View the list of members
-- Create and assign workout routines (title, exercises, sets, reps)
+
+- View and manage the list of gym members.
+- Create workout routines with titles, exercises, sets, and repetitions.
+- Assign workout routines to individual members.
 
 ### Admin
-- Create membership plans (name, duration, price)
-- Revenue report across subscriptions
-- Report of subscriptions that are about to expire
-- Can also assign routines to members
 
-### Platform
-- JWT authentication with short-lived access tokens (15 min) and refresh tokens (7 days)
-- Passwords hashed with bcrypt
-- Role-based authorization middleware on protected routes
-- Protected client-side routes per role
-- Centralised error handling
+- Create and manage membership plans with duration and pricing.
+- View revenue reports across subscriptions.
+- Track subscriptions that are approaching their expiration dates.
+- Assign workout routines to members.
+
+### Platform & Security
+
+- JWT-based authentication with short-lived access tokens (15 minutes) and refresh tokens (7 days).
+- Secure password hashing using bcryptjs.
+- Role-based authorization middleware for protected API routes.
+- Role-based protected frontend routes.
+- Centralized backend error handling.
+- RESTful API architecture.
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology |
-| :--- | :--- |
-| **Frontend** | React 19, React Router 7, Vite |
-| **Backend** | Node.js, Express 5 |
-| **Database** | MongoDB with Mongoose |
-| **Auth** | JSON Web Tokens, bcryptjs |
-| **Hosting** | Vercel (frontend), Render (API), MongoDB Atlas (database) |
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, React Router 7, Vite |
+| Backend | Node.js, Express 5 |
+| Database | MongoDB, Mongoose |
+| Authentication | JSON Web Tokens (JWT), bcryptjs |
+| Deployment | Vercel (Frontend), Render (Backend) |
+| Database Hosting | MongoDB Atlas |
 
 ---
 
-## Architecture
+## Application Architecture
+
+GymFit follows a client-server architecture with separate frontend and backend applications.
+
+```text
+                 ┌──────────────────────┐
+                 │      Users           │
+                 │ Members / Trainers   │
+                 │       Admins         │
+                 └──────────┬───────────┘
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │   React Frontend     │
+                 │  React Router + Vite │
+                 │      (Vercel)        │
+                 └──────────┬───────────┘
+                            │
+                       REST API
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │   Express Backend    │
+                 │   Node.js + JWT      │
+                 │      (Render)        │
+                 └──────────┬───────────┘
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │    MongoDB Atlas     │
+                 │     Database         │
+                 └──────────────────────┘
