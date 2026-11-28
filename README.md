@@ -2,8 +2,8 @@
 
 A full-stack MERN application for managing gym memberships, workout routines, and progress tracking, with role-based access for members, trainers, and admins.
 
-- **Live demo:** [[https://YOUR-APP.vercel.app](https://YOUR-APP.vercel.app](https://frontend-six-iota-82.vercel.app/dashboard)
-- **API:** [[https://gymfit-api-a4o3.onrender.com](https://gymfit-api-a4o3.onrender.com](https://gymfit-api-a4o3.onrender.com/)
+- **Live demo:** [https://YOUR-APP.vercel.app](https://YOUR-APP.vercel.app](https://frontend-six-iota-82.vercel.app/dashboard)
+- **API:** [https://gymfit-api-a4o3.onrender.com](https://gymfit-api-a4o3.onrender.com](https://gymfit-api-a4o3.onrender.com/)
 
 > **Note:** The API runs on Render's free tier and sleeps after 15 minutes of inactivity. The first request after an idle period can take up to ~50 seconds.
 
